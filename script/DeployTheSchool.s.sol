@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.19;
+pragma solidity ^0.8.33;
 
 import {Script} from "forge-std/Script.sol";
 import {console2} from "forge-std/console2.sol";
@@ -17,10 +17,6 @@ import {CircularityWaste} from "../src/ecosystem/CircularityWaste.sol";
 import {SchoolToken} from "../src/SchoolToken.sol";
 
 contract DeployTheSchool is Script {
-    /// @notice Foundry deployment script.
-    /// @dev Environment variables:
-    /// - `PRIVATE_KEY`: deployer private key
-    /// The corresponding `script/deploy.sh` also requires `RPC_URL`.
     function run() external returns (TheSchool school, address[] memory pillarAddresses, SchoolToken token) {
         uint256 deployerKey = vm.envUint("PRIVATE_KEY");
         require(deployerKey != 0, "PRIVATE_KEY env required");
